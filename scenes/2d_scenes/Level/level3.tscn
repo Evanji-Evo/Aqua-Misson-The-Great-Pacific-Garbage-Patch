@@ -1,0 +1,193 @@
+[gd_scene load_steps=26 format=4 uid="uid://bmdfiakc0kql2"]
+
+[ext_resource type="Script" uid="uid://bxyu5wrr8kreq" path="res://script/level_init.gd" id="1_levelinit"]
+[ext_resource type="PackedScene" uid="uid://dpgrt1i3ocbxv" path="res://assets/tileMap/tileMap_ocean.tscn" id="2_q18te"]
+[ext_resource type="PackedScene" uid="uid://cqqhadeage5s8" path="res://Objects/main_character.tscn" id="3_3s0pc"]
+[ext_resource type="PackedScene" uid="uid://emtmjwq7om05" path="res://Objects/furnace.tscn" id="5_6f56f"]
+[ext_resource type="Texture2D" uid="uid://dbyovkwdx6dkf" path="res://assets/TrashWall.png" id="5_p11i2"]
+[ext_resource type="PackedScene" uid="uid://p60d5lnvnpbg" path="res://Objects/Trash_pile.tscn" id="6_k6at8"]
+[ext_resource type="Script" uid="uid://jd1jkx1q32l2" path="res://script/mini_menu (2).gd" id="7_3gblx"]
+[ext_resource type="PackedScene" uid="uid://ca6iawis3m3fa" path="res://scenes/UI_scenes/mini_menu.tscn" id="8_ci5sp"]
+[ext_resource type="PackedScene" uid="uid://dk8vsp5hxrxsx" path="res://scenes/2d_scenes/tornado.tscn" id="9_h71h6"]
+[ext_resource type="PackedScene" uid="uid://dktaeac8uww5d" path="res://Objects/trash.tscn" id="10_k6at8"]
+[ext_resource type="PackedScene" uid="uid://s5j24u1q1bq6" path="res://Objects/trash_2.tscn" id="11_a4snm"]
+[ext_resource type="PackedScene" uid="uid://1baintppwc72" path="res://Objects/trash_3.tscn" id="12_a12ln"]
+[ext_resource type="PackedScene" uid="uid://crvd7p4w34je5" path="res://Objects/trash_4.tscn" id="13_o4i2f"]
+[ext_resource type="PackedScene" uid="uid://cegemdtanlpb7" path="res://Objects/trash_5.tscn" id="14_s36wp"]
+[ext_resource type="PackedScene" uid="uid://c4oiy1i8n8k6a" path="res://Objects/trash_6.tscn" id="15_3ferw"]
+[ext_resource type="PackedScene" uid="uid://cq0w7ygtvnrts" path="res://scenes/2d_scenes/kraken.tscn" id="16_a4snm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k6at8"]
+size = Vector2(174.73694, 1480.0417)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4snm"]
+size = Vector2(123.15808, 1092.1848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a12ln"]
+size = Vector2(4260.2104, 785.647)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4i2f"]
+size = Vector2(4580.2764, 531)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s36wp"]
+size = Vector2(674, 3381.3435)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlwmv"]
+size = Vector2(980, 358)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vefdl"]
+size = Vector2(1173, 888)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8h6tq"]
+size = Vector2(602.5, 238)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gi5mv"]
+size = Vector2(248, 273)
+
+[node name="level3" type="Node2D"]
+script = ExtResource("1_levelinit")
+
+[node name="TileMapOcean" parent="." instance=ExtResource("2_q18te")]
+position = Vector2(-1266, 51)
+tile_map_data = PackedByteArray("AAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAABAAAAAAABAAIAAAABAAAAAAACAAAAAAAAAAAAAAACAAEAAAABAAAAAAACAAIAAAABAAAAAAADAAAAAAABAAAAAAADAAEAAAABAAAAAAADAAIAAAABAAAAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAABAP7/AAABAAAAAAABAP//AAAAAAAAAAACAP7/AAABAAAAAAACAP//AAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAIAAAABAAAAAAAEAAMAAAABAAAAAAAEAAQAAAABAAAAAAAFAAIAAAABAAAAAAAFAAMAAAABAAAAAAAFAAQAAAABAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAABAAAAAAAEAAAAAAABAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//AAABAAAAAAAFAAAAAAABAAAAAAADAP//AAABAAAAAAAEAAEAAAABAAAAAAAFAAEAAAABAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAD///v/AAABAAAAAAD///z/AAABAAAAAAABAPz/AAABAAAAAAABAP3/AAABAAAAAAACAPz/AAAAAAAAAAACAP3/AAABAAAAAAADAPz/AAAAAAAAAAADAP3/AAABAAAAAAADAP7/AAABAAAAAAACAPv/AAAAAAAAAAADAPv/AAAAAAAAAAAEAPv/AAAAAAAAAAAFAPv/AAAAAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAAAAAAAAAD///3/AAABAAAAAAD///7/AAABAAAAAAAAAP3/AAAAAAAAAAABAPv/AAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAD+/wUAAAAAAAAAAAA=")
+
+[node name="Furnace" parent="." instance=ExtResource("5_6f56f")]
+position = Vector2(183, -211)
+
+[node name="MainCharacter" parent="." instance=ExtResource("3_3s0pc")]
+process_mode = 3
+position = Vector2(-1907, -100)
+
+[node name="GameCamera" type="Camera2D" parent="MainCharacter"]
+position = Vector2(274, 99)
+limit_left = -1728
+limit_top = -1152
+limit_right = 1728
+limit_bottom = 1152
+
+[node name="TrashWall" type="Sprite2D" parent="."]
+position = Vector2(1666, -628)
+scale = Vector2(0.95, 0.952)
+texture = ExtResource("5_p11i2")
+
+[node name="TrashWall3" type="Sprite2D" parent="TrashWall"]
+position = Vector2(32.63153, -200.63025)
+rotation = -3.1240723
+scale = Vector2(0.95000064, 0.9519994)
+skew = -7.355213e-05
+texture = ExtResource("5_p11i2")
+
+[node name="TrashWall" type="Sprite2D" parent="TrashWall"]
+position = Vector2(6.315789, 896.0085)
+rotation = 3.1590762
+texture = ExtResource("5_p11i2")
+
+[node name="TrashWall2" type="Sprite2D" parent="TrashWall"]
+position = Vector2(22.105276, 1560.9243)
+scale = Vector2(1.064472, 0.74805886)
+texture = ExtResource("5_p11i2")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="TrashWall"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrashWall/CharacterBody2D"]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(32.630615, 115.02118)
+shape = SubResource("RectangleShape2D_k6at8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TrashWall/CharacterBody2D"]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(25.789429, 1348.8655)
+shape = SubResource("RectangleShape2D_a4snm")
+
+[node name="Batas_boarder" type="CharacterBody2D" parent="TrashWall/CharacterBody2D/CollisionShape2D2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrashWall/CharacterBody2D/CollisionShape2D2/Batas_boarder"]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(-2112.7368, 894.79834)
+shape = SubResource("RectangleShape2D_a12ln")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="TrashWall/CharacterBody2D/CollisionShape2D2/Batas_boarder"]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(-2164.3486, -2236.4705)
+shape = SubResource("RectangleShape2D_o4i2f")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="TrashWall/CharacterBody2D/CollisionShape2D2/Batas_boarder"]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(-4451.0527, -416.63812)
+shape = SubResource("RectangleShape2D_s36wp")
+
+[node name="TrashPile" parent="." instance=ExtResource("6_k6at8")]
+tile_map_data = PackedByteArray("AAD0/wEAAAAAAAAAAAD0/wQAAAAAAAAAAADz/wUAAAAAAAAAAADw/wkAAAABAAAAAADV/w8AAAAAAAAAAADV/xMAAAAAAAAAAADW/xMAAAABAAAAAADV/xcAAAAAAAAAAADW/xcAAAABAAAAAADU/x0AAAABAAAAAADY/x8AAAABAAAAAADk/xUAAAACAAAAAADe/xkAAAACAAAAAAD1/wsAAAACAAAAAAD0/xEAAAAAAAAAAAD0/xcAAAAAAAAAAAD1/xcAAAABAAAAAAD0/x0AAAAAAAAAAAD1/x0AAAABAAAAAAD7/x4AAAABAAAAAAD//x8AAAABAAAAAAABAB4AAAABAAAAAAADAB4AAAABAAAAAAAIAB4AAAABAAAAAAAHACAAAAABAAAAAAACACEAAAABAAAAAAD8/yAAAAABAAAAAAD2/yAAAAABAAAAAADZ/wkAAAABAAAAAADf/wkAAAACAAAAAADc/w8AAAACAAAAAADa/xQAAAACAAAAAADg/w8AAAACAAAAAADf/xMAAAACAAAAAADk/wkAAAABAAAAAADq/wkAAAABAAAAAADm/w8AAAABAAAAAADs/w4AAAABAAAAAADx/w8AAAABAAAAAADv/xUAAAABAAAAAADq/xQAAAABAAAAAADv/xsAAAABAAAAAADv/yEAAAACAAAAAADa/xsAAAACAAAAAADj/xoAAAABAAAAAADp/xoAAAABAAAAAADn/xsAAAABAAAAAADr/yAAAAABAAAAAADl/yIAAAAAAAAAAADg/yAAAAAAAAAAAADc/yIAAAAAAAAAAADW/yMAAAAAAAAAAAD3/+T/AAACAAAAAAAOAOT/AAACAAAAAAANAN7/AAAAAAAAAAAOAOD/AAABAAAAAAD9/+T/AAABAAAAAAAJAOT/AAABAAAAAAAKAOT/AAACAAAAAAACAOT/AAABAAAAAAADAOT/AAACAAAAAAAJAN7/AAABAAAAAAAKAN7/AAACAAAAAAAHAN7/AAABAAAAAAAIAN7/AAACAAAAAAACAN7/AAABAAAAAAADAN7/AAACAAAAAAD9/97/AAAAAAAAAAD5/97/AAAAAAAAAAD5/9v/AAAAAAAAAAABANr/AAAAAAAAAAALANr/AAAAAAAAAAAMANr/AAAAAAAAAAAGANr/AAAAAAAAAADV/wkAAAABAAAAAAD1/9z/AAABAAAAAAD1/+H/AAABAAAAAAD1/+T/AAABAAAAAAAHAOD/AAABAAAAAADu/woAAAABAAAAAAD1/wkAAAABAAAAAAA0APD/AAABAAAAAAA1AP//AAABAAAAAAA2AAwAAAAAAAAAAAA2ABYAAAAAAAAAAAA1ABwAAAAAAAAAAADg/yYAAAABAAAAAADl/yUAAAABAAAAAADs/yYAAAABAAAAAADq/ycAAAABAAAAAADz/yUAAAABAAAAAAD5/yUAAAABAAAAAAD+/yUAAAABAAAAAADu/wsAAAABAAAAAADv/yYAAAABAAAAAADv/yUAAAABAAAAAAD2/yYAAAABAAAAAAACACUAAAABAAAAAAAGACYAAAABAAAAAAAIACYAAAABAAAAAADV/ycAAAABAAAAAADa/ygAAAABAAAAAADk/ysAAAABAAAAAADl/ysAAAABAAAAAAA=")
+
+[node name="wall_collision" type="CharacterBody2D" parent="TrashPile"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrashPile/wall_collision"]
+position = Vector2(57, -977)
+shape = SubResource("RectangleShape2D_vlwmv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TrashPile/wall_collision"]
+position = Vector2(-850, 672)
+shape = SubResource("RectangleShape2D_vefdl")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="TrashPile/wall_collision"]
+position = Vector2(42, 1009)
+shape = SubResource("RectangleShape2D_8h6tq")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="TrashPile/wall_collision"]
+light_mask = 8
+visibility_layer = 8
+position = Vector2(-389, 88)
+shape = SubResource("RectangleShape2D_gi5mv")
+
+[node name="Trash" type="Node" parent="."]
+
+[node name="Trash" parent="Trash" instance=ExtResource("10_k6at8")]
+position = Vector2(-1612, 384)
+
+[node name="Trash2" parent="Trash" instance=ExtResource("11_a4snm")]
+position = Vector2(-516, -106)
+
+[node name="Trash9" parent="Trash" instance=ExtResource("11_a4snm")]
+position = Vector2(1400, 384)
+
+[node name="Trash3" parent="Trash" instance=ExtResource("12_a12ln")]
+position = Vector2(-1163, -142)
+
+[node name="Trash11" parent="Trash" instance=ExtResource("12_a12ln")]
+position = Vector2(1329, -451)
+
+[node name="Trash8" parent="Trash" instance=ExtResource("12_a12ln")]
+position = Vector2(985, 611)
+
+[node name="Trash4" parent="Trash" instance=ExtResource("13_o4i2f")]
+position = Vector2(-1456, -713)
+
+[node name="Trash5" parent="Trash" instance=ExtResource("14_s36wp")]
+position = Vector2(-617, -733)
+
+[node name="Trash10" parent="Trash" instance=ExtResource("14_s36wp")]
+position = Vector2(818, 116)
+
+[node name="Trash6" parent="Trash" instance=ExtResource("15_3ferw")]
+position = Vector2(86, -682)
+
+[node name="Trash7" parent="Trash" instance=ExtResource("15_3ferw")]
+position = Vector2(20, 713)
+
+[node name="Tornado" parent="." instance=ExtResource("9_h71h6")]
+position = Vector2(-179, -174)
+
+[node name="Mini_menu" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("7_3gblx")
+
+[node name="Mini_menu" parent="Mini_menu" instance=ExtResource("8_ci5sp")]
+visible = false
+
+[node name="Kraken" parent="." instance=ExtResource("16_a4snm")]
+position = Vector2(-1253, -552)
