@@ -1,2 +1,2 @@
 # aqua-mission-hastati
-Untuk lomba Intellecta Game Development
+Untuk lomba GameVidia 11
