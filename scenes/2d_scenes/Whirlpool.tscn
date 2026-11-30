@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://bmkdjrakqu20h"]
 
+[ext_resource type="Script" uid="uid://ce0jecmdyng1" path="res://script/whirlpool.gd" id="1_t42wx"]
+
 [node name="Whirlpool" type="Node2D" unique_id=1472235774]
+script = ExtResource("1_t42wx")
