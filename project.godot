@@ -8,13 +8,16 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="ShipsGame"
 run/main_scene="res://scenes/UI_scenes/main_menu.tscn"
-config/features=PackedStringArray("4.5", "Forward Plus")
-boot_splash/fullsize=false
-boot_splash/image="uid://3ejispmqpo7t"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/stretch_mode=0
 config/icon="res://icon.svg"
 
 [autoload]
