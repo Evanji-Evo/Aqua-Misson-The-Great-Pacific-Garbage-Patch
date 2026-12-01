@@ -109,20 +109,30 @@ func _ready() -> void:
 	call_deferred("_spawn_trash_icons")
 
 func _enable_sonar_ui():
-	print("DEBUG: _enable_sonar_ui() called")
-	# Show minimap
 	var minimap_layer = get_parent().get_parent()
 	if minimap_layer:
 		minimap_layer.visible = true
-		print("DEBUG: MiniMapLayer.visible = true")
-	
-	# Show sonar panel using cached reference
 	if sonar_panel:
 		sonar_panel.visible = true
-		print("DEBUG: SonarPanel.visible = true - Sonar UI fully enabled!")
-		print("DEBUG: Status elements - Rect:", sonar_status_rect != null, " Label:", sonar_status_label != null, " Progress:", sonar_progress != null)
-	else:
-		print("DEBUG: Cached sonar_panel is null!")
+
+func _disable_sonar_ui():
+	var minimap_layer = get_parent().get_parent()
+	if minimap_layer:
+		minimap_layer.visible = false
+	if sonar_panel:
+		sonar_panel.visible = false
+
+func refresh_trash_icons() -> void:
+	for trash_node in trash_icons.keys():
+		var icon = trash_icons[trash_node]
+		if is_instance_valid(icon):
+			icon.queue_free()
+	trash_icons.clear()
+	trash_visibility_timers.clear()
+	is_pinging = false
+	if sonar_ring:
+		sonar_ring.visible = false
+	_spawn_trash_icons()
 
 func _setup_player_circle():
 	if player_icon:
@@ -207,11 +217,13 @@ func _setup_sonar_ring():
 		minimap_world.add_child(sonar_ring)
 
 func _process(delta: float) -> void:
-	# Check if sonar just became unlocked and enable UI
+	# Check if sonar unlock state changed dynamically
 	if Global.sonar_unlocked and not sonar_was_unlocked:
-		print("DEBUG: Sonar unlocked detected, enabling UI...")
 		_enable_sonar_ui()
 		sonar_was_unlocked = true
+	elif not Global.sonar_unlocked and sonar_was_unlocked:
+		_disable_sonar_ui()
+		sonar_was_unlocked = false
 	
 	_update_minimap()
 	_process_sonar(delta)

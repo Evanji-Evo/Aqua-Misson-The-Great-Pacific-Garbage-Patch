@@ -46,7 +46,7 @@ scale = Vector2(0.48308468, 0.5673972)
 theme_type_variation = &"HeaderSmall"
 theme_override_fonts/font = ExtResource("2_kw3yk")
 theme_override_font_sizes/font_size = 20
-text = "TEKAN [P] UNTUK AMBIL"
+text = "TEKAN [P] UNTUK BAKAR"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 visibility_layer = 1048577
