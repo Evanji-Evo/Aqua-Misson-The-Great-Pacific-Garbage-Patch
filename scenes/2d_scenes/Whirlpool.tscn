@@ -1,6 +1,54 @@
 [gd_scene format=3 uid="uid://bmkdjrakqu20h"]
 
 [ext_resource type="Script" uid="uid://ce0jecmdyng1" path="res://script/whirlpool.gd" id="1_t42wx"]
+[ext_resource type="Texture2D" uid="uid://cvkccnmn3f80w" path="res://asset_n/enemy/whirlpool/whirlpool_200x200_first3frames.png" id="2_g8qfu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nkw1"]
+atlas = ExtResource("2_g8qfu")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgm78"]
+atlas = ExtResource("2_g8qfu")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2tfv"]
+atlas = ExtResource("2_g8qfu")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slnto"]
+atlas = ExtResource("2_g8qfu")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf7lh"]
+atlas = ExtResource("2_g8qfu")
+region = Rect2(600, 400, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7n2i4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nkw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgm78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2tfv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slnto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kf7lh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
 
 [node name="Whirlpool" type="Node2D" unique_id=1472235774]
 script = ExtResource("1_t42wx")
+
+[node name="WhirlPoolAnimation" type="AnimatedSprite2D" parent="." unique_id=1732485412]
+sprite_frames = SubResource("SpriteFrames_7n2i4")
+frame_progress = 0.85326254

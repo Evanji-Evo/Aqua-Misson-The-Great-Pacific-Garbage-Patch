@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://csrep2t4f1vow"]
+[gd_scene format=3 uid="uid://csrep2t4f1vow"]
 
 [ext_resource type="Texture2D" uid="uid://bqnw6p0s0w27n" path="res://assets/tileMap/asset_tilemap/Ocean1.png" id="1_wq2tf"]
 
@@ -11,5 +11,6 @@ texture_region_size = Vector2i(256, 128)
 tile_size = Vector2i(256, 128)
 sources/0 = SubResource("TileSetAtlasSource_j83dg")
 
-[node name="OceanTilemap" type="TileMapLayer"]
+[node name="OceanTilemap" type="TileMapLayer" unique_id=1703551552]
 tile_set = SubResource("TileSet_axo00")
+metadata/_edit_group_ = true

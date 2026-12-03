@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://1baintppwc72"]
+[gd_scene format=3 uid="uid://1baintppwc72"]
 
 [ext_resource type="Script" uid="uid://7y8x2q0p5x0f" path="res://script/trash.gd" id="1_r4gy5"]
 [ext_resource type="FontFile" uid="uid://bkdi44swjm0sp" path="res://assets/Font Text/toxigenesis bd.otf" id="2_y2nne"]
-[ext_resource type="Texture2D" uid="uid://ds3bktaa2nn47" path="res://assets/tileMap/asset_tilemap/Trash_sheets.png" id="3_ctanx"]
+[ext_resource type="Texture2D" uid="uid://dj42bpncgl2ci" path="res://asset_n/tilemap/trash_tilemap/small_trash_200x200.png" id="3_r4gy5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r4gy5"]
 size = Vector2(137, 48)
@@ -11,30 +11,30 @@ size = Vector2(137, 48)
 radius = 138.09055
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tplsk"]
-atlas = ExtResource("3_ctanx")
+atlas = ExtResource("3_r4gy5")
 region = Rect2(1206, 32.5, 196, 135)
 
-[node name="Trash" type="Node2D"]
+[node name="Trash" type="Node2D" unique_id=2045700107]
 script = ExtResource("1_r4gy5")
 
-[node name="TrashBody" type="CharacterBody2D" parent="."]
+[node name="TrashBody" type="CharacterBody2D" parent="." unique_id=1579641326]
 position = Vector2(-2, -15)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrashBody"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrashBody" unique_id=7183200]
 position = Vector2(8.5, 14)
 shape = SubResource("RectangleShape2D_r4gy5")
 
-[node name="Trash_area" type="Area2D" parent="."]
+[node name="Trash_area" type="Area2D" parent="." unique_id=1393251899]
 collision_layer = 0
 collision_mask = 2
 
-[node name="Trash\'sCollisionShape" type="CollisionShape2D" parent="Trash_area"]
+[node name="Trash\'sCollisionShape" type="CollisionShape2D" parent="Trash_area" unique_id=1858477826]
 light_mask = 2
 visibility_layer = 2
 position = Vector2(2, -4)
 shape = SubResource("CircleShape2D_ionjd")
 
-[node name="Press[E]" type="Control" parent="."]
+[node name="Press[E]" type="Control" parent="." unique_id=213042229]
 visible = false
 z_index = 20
 layout_mode = 3
@@ -44,7 +44,7 @@ offset_top = -157.0
 offset_right = 36.0
 offset_bottom = -117.0
 
-[node name="Label" type="Label" parent="Press[E]"]
+[node name="Label" type="Label" parent="Press[E]" unique_id=101399273]
 layout_mode = 0
 offset_left = -52.0
 offset_top = 28.999998
@@ -56,12 +56,12 @@ theme_override_fonts/font = ExtResource("2_y2nne")
 theme_override_font_sizes/font_size = 20
 text = "TEKAN [P] UNTUK BAKAR"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054644849]
 visibility_layer = 1048577
 position = Vector2(-2, -15)
 texture = SubResource("AtlasTexture_tplsk")
 
-[node name="PickupProgress" type="Control" parent="."]
+[node name="PickupProgress" type="Control" parent="." unique_id=109414660]
 visible = false
 layout_mode = 3
 anchors_preset = 0
@@ -70,7 +70,7 @@ offset_top = -106.0
 offset_right = 34.0
 offset_bottom = -46.0
 
-[node name="ProgressBar" type="ProgressBar" parent="PickupProgress"]
+[node name="ProgressBar" type="ProgressBar" parent="PickupProgress" unique_id=1796718181]
 layout_mode = 0
 offset_right = 60.0
 offset_bottom = 10.0

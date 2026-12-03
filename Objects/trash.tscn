@@ -1,8 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://dktaeac8uww5d"]
+[gd_scene format=3 uid="uid://dktaeac8uww5d"]
 
 [ext_resource type="Script" uid="uid://7y8x2q0p5x0f" path="res://script/trash.gd" id="1_ix7n1"]
 [ext_resource type="FontFile" uid="uid://bkdi44swjm0sp" path="res://assets/Font Text/toxigenesis bd.otf" id="3_6dsr2"]
-[ext_resource type="Texture2D" uid="uid://ds3bktaa2nn47" path="res://assets/tileMap/asset_tilemap/Trash_sheets.png" id="3_ouqvo"]
+[ext_resource type="Texture2D" uid="uid://dj42bpncgl2ci" path="res://asset_n/tilemap/trash_tilemap/small_trash_200x200.png" id="3_ouqvo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ionjd"]
 radius = 127.0
@@ -11,19 +11,19 @@ radius = 127.0
 atlas = ExtResource("3_ouqvo")
 region = Rect2(0, 0, 200, 200)
 
-[node name="Trash" type="Node2D"]
+[node name="Trash" type="Node2D" unique_id=1930709352]
 script = ExtResource("1_ix7n1")
 
-[node name="Trash_area" type="Area2D" parent="."]
+[node name="Trash_area" type="Area2D" parent="." unique_id=558482534]
 collision_layer = 0
 collision_mask = 2
 
-[node name="Trash\'sCollisionShape" type="CollisionShape2D" parent="Trash_area"]
+[node name="Trash\'sCollisionShape" type="CollisionShape2D" parent="Trash_area" unique_id=724369413]
 light_mask = 2
 visibility_layer = 2
 shape = SubResource("CircleShape2D_ionjd")
 
-[node name="Press[E]" type="Control" parent="."]
+[node name="Press[E]" type="Control" parent="." unique_id=71137243]
 visible = false
 z_index = 20
 layout_mode = 3
@@ -32,7 +32,7 @@ offset_top = -126.0
 offset_right = 40.0
 offset_bottom = -48.0
 
-[node name="Label" type="Label" parent="Press[E]"]
+[node name="Label" type="Label" parent="Press[E]" unique_id=1858321266]
 layout_mode = 0
 offset_left = -65.0
 offset_top = 15.999996
@@ -44,7 +44,7 @@ theme_override_fonts/font = ExtResource("3_6dsr2")
 theme_override_font_sizes/font_size = 20
 text = "TEKAN [P] UNTUK BAKAR"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=535156190]
 visibility_layer = 1048577
 position = Vector2(-1, -36)
 texture = SubResource("AtlasTexture_tplsk")
