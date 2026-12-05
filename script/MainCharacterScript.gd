@@ -12,9 +12,12 @@ var knockback_decay := 10.0  # how fast it fades away
 
 # Character movement variables
 const MaxShipsSPEED = 200.0
+const BOOST_SPEED_MULTIPLIER = 1.55
+const LOW_FUEL_SPEED_MULTIPLIER = 0.85
 var acceleration = 2.0
 var deceleration = 5.0
 var last_facing := "South"
+var is_boosting: bool = false
 
 var health: float = 100.0
 var active_burn_target: Node = null
@@ -108,20 +111,33 @@ func _safe_anim(prefix: String, direction: String) -> String:
 func _physics_process(_delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 
+	var fuel_ratio := 1.0
+	if timer_bar and timer_bar.has_method("get_fuel_ratio"):
+		fuel_ratio = timer_bar.get_fuel_ratio()
+
+	is_boosting = Input.is_action_pressed("booster") and input_dir != Vector2.ZERO and fuel_ratio > 0.08
+	var effective_max_speed: float = MaxShipsSPEED
+	var effective_accel: float = acceleration
+	if is_boosting:
+		effective_max_speed *= BOOST_SPEED_MULTIPLIER
+		effective_accel *= 1.8
+	elif fuel_ratio < 0.15:
+		effective_max_speed *= LOW_FUEL_SPEED_MULTIPLIER
+
 	if input_dir.x != 0:
-		velocity.x += input_dir.x * acceleration
+		velocity.x += input_dir.x * effective_accel
 	else:
 		velocity.x = move_toward(velocity.x, 0, deceleration)
 
 	if input_dir.y != 0:
-		velocity.y += input_dir.y * acceleration
+		velocity.y += input_dir.y * effective_accel
 	else:
 		velocity.y = move_toward(velocity.y, 0, deceleration)
 
 	velocity += knockback
 
-	velocity.x = clamp(velocity.x, -MaxShipsSPEED, MaxShipsSPEED)
-	velocity.y = clamp(velocity.y, -MaxShipsSPEED, MaxShipsSPEED)
+	velocity.x = clamp(velocity.x, -effective_max_speed, effective_max_speed)
+	velocity.y = clamp(velocity.y, -effective_max_speed, effective_max_speed)
 
 	move_and_slide()
 
@@ -131,6 +147,10 @@ func _physics_process(_delta: float) -> void:
 
 	if granular_engine:
 		granular_engine.update_physics(velocity.length(), MaxShipsSPEED, get_process_delta_time())
+
+
+func get_speed_ratio() -> float:
+	return velocity.length() / MaxShipsSPEED
 
 
 func try_start_burn(target: Node) -> bool:
@@ -165,6 +185,10 @@ func refill_fuel(amount: float) -> void:
 
 func take_damage(amount: float) -> void:
 	health -= amount
+	if timer_bar == null:
+		timer_bar = get_node_or_null("HUDLayer/TimerBar")
+	if timer_bar and timer_bar.has_method("consume_fuel"):
+		timer_bar.consume_fuel(amount * 0.45)
 	if health <= 0:
 		die()
 

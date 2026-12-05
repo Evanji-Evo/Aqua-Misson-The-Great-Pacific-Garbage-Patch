@@ -8,8 +8,11 @@ extends Node2D
 
 var player: Node2D = null
 var player_hitbox: Node2D = null
+@onready var anim: AnimatedSprite2D = $WhirlPoolAnimation if has_node("WhirlPoolAnimation") else null
 
 func _ready() -> void:
+	if anim:
+		anim.play("default")
 	player = get_tree().get_first_node_in_group("player")
 	if player:
 		_assign_player_hitbox()

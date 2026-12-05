@@ -1,36 +1,27 @@
-[gd_scene load_steps=17 format=3 uid="uid://c44acnuqpgvf1"]
+[gd_scene load_steps=10 format=3 uid="uid://c44acnuqpgvf1"]
 
 [ext_resource type="Script" uid="uid://caa80x2oc3plc" path="res://script/level_complete_ui.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://by1mm78kjo1fh" path="res://assets/Background/MiniMenu.png" id="2_0fgue"]
 [ext_resource type="Theme" path="res://assets/main_theme.tres" id="3_theme"]
-[ext_resource type="Texture2D" uid="uid://cq5c1r1ae87ow" path="res://assets/Button/NEXT.png" id="4_lbn3q"]
-[ext_resource type="Texture2D" uid="uid://b6xe3ub8tao03" path="res://assets/Button/Menu.png" id="5_myhlb"]
+[ext_resource type="Texture2D" path="res://asset_n/UI/ui_128x32.png" id="4_ui_btns"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0fgue"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lbn3q"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_next_normal"]
+atlas = ExtResource("4_ui_btns")
+region = Rect2(256, 32, 128, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myhlb"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_top = 1
+[sub_resource type="AtlasTexture" id="AtlasTexture_next_hover"]
+atlas = ExtResource("4_ui_btns")
+region = Rect2(384, 32, 128, 32)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qafwo"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu_normal"]
+atlas = ExtResource("4_ui_btns")
+region = Rect2(0, 32, 128, 32)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6keap"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lby4p"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hv7p3"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmgmj"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_top = 1
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iaae4"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p41ta"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bhlg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu_hover"]
+atlas = ExtResource("4_ui_btns")
+region = Rect2(128, 32, 128, 32)
 
 [node name="LevelCompleteUI" type="CanvasLayer"]
 process_mode = 3
@@ -101,39 +92,38 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -199.0
-offset_top = -96.0
-offset_right = 201.0
-offset_bottom = -36.0
+offset_left = -210.0
+offset_top = -98.0
+offset_right = 210.0
+offset_bottom = -34.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="NextButton" type="Button" parent="Panel/ButtonContainer"]
-custom_minimum_size = Vector2(170, 50)
+[node name="NextButton" type="TextureButton" parent="Panel/ButtonContainer"]
+texture_filter = 2
+custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_lbn3q")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_myhlb")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_qafwo")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_6keap")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_lby4p")
-icon = ExtResource("4_lbn3q")
-flat = true
-icon_alignment = 1
-expand_icon = true
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_next_normal")
+texture_pressed = SubResource("AtlasTexture_next_hover")
+texture_hover = SubResource("AtlasTexture_next_hover")
+texture_focused = SubResource("AtlasTexture_next_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="MenuButton" type="Button" parent="Panel/ButtonContainer"]
-custom_minimum_size = Vector2(170, 50)
+[node name="MenuButton" type="TextureButton" parent="Panel/ButtonContainer"]
+texture_filter = 2
+custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_hv7p3")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_hmgmj")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_iaae4")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_p41ta")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_7bhlg")
-icon = ExtResource("5_myhlb")
-icon_alignment = 1
-expand_icon = true
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_menu_normal")
+texture_pressed = SubResource("AtlasTexture_menu_hover")
+texture_hover = SubResource("AtlasTexture_menu_hover")
+texture_focused = SubResource("AtlasTexture_menu_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
 [connection signal="pressed" from="Panel/ButtonContainer/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="Panel/ButtonContainer/MenuButton" to="." method="_on_menu_button_pressed"]

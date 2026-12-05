@@ -949,7 +949,7 @@ script = ExtResource("1_wmkwl")
 [node name="GranularEngine" type="Node" parent="." unique_id=1406014465]
 script = ExtResource("2_granular")
 audio_stream = ExtResource("3_rbhd1")
-volume_db = -9.254000000000003
+volume_db = -14.5
 idle_rpm = 300.0
 max_rpm = 900.0
 inertia = 33.288
@@ -1021,16 +1021,11 @@ show_percentage = false
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=258095695]
 
-[node name="Stopwatch_UI" type="AnimatedSprite2D" parent="HUDLayer" unique_id=1036488667]
-position = Vector2(64, 56)
-sprite_frames = SubResource("SpriteFrames_vguov")
-autoplay = "default"
-
 [node name="TimerBar" parent="HUDLayer" unique_id=1864279213 instance=ExtResource("5_timer")]
-offset_left = -841.0
+offset_left = 104.0
 offset_top = 26.0
-offset_right = -287.0
-offset_bottom = 91.0
+offset_right = 564.0
+offset_bottom = 86.0
 
 [node name="SpeedometerHUD" parent="HUDLayer" unique_id=355995242 instance=ExtResource("5_speedometer")]
 anchors_preset = 3

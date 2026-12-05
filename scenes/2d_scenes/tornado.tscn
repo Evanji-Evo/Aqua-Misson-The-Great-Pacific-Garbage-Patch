@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bqi1b1jykraqb" path="res://asset_n/enemy/Tornado/tornado_200x200.png" id="2_kxpou"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_collision"]
-radius = 80.0
+radius = 135.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4b5qk"]
 atlas = ExtResource("2_kxpou")
@@ -49,5 +49,7 @@ script = ExtResource("2_jdjvc")
 shape = SubResource("CircleShape2D_collision")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=423617673]
+scale = Vector2(2.2, 2.2)
 sprite_frames = SubResource("SpriteFrames_lnl52")
-frame_progress = 0.7287151
+autoplay = "default"
+frame_progress = 0.7907718

@@ -1,17 +1,40 @@
-[gd_scene format=3 uid="uid://dvhq3m4l0p24w"]
+[gd_scene load_steps=10 format=3 uid="uid://dvhq3m4l0p24w"]
 
 [ext_resource type="Script" uid="uid://dmj8k5n7yx2h4" path="res://script/game_over_ui.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dd12daiq5ktiv" path="res://asset_n/UI/gameover_1024x512.png" id="2_mdr4h"]
 [ext_resource type="Theme" path="res://assets/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://asset_n/UI/ui_128x63.png" id="3_ui_tall"]
+[ext_resource type="Texture2D" path="res://asset_n/UI/ui_128x32.png" id="4_ui_btns"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_restart_normal"]
+atlas = ExtResource("3_ui_tall")
+region = Rect2(256, 0, 128, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_restart_hover"]
+atlas = ExtResource("3_ui_tall")
+region = Rect2(384, 0, 128, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu_normal"]
+atlas = ExtResource("4_ui_btns")
+region = Rect2(0, 32, 128, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu_hover"]
+atlas = ExtResource("4_ui_btns")
+region = Rect2(128, 32, 128, 32)
 
 [node name="GameOverUI" type="CanvasLayer" unique_id=1443979714]
 process_mode = 3
 script = ExtResource("1_script")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1975262557]
-offset_right = 1826.0
-offset_bottom = 1083.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_mdr4h")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Panel" type="Panel" parent="." unique_id=636832562]
 anchors_preset = 8
@@ -88,7 +111,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -220.0
-offset_top = -80.0
+offset_top = -92.0
 offset_right = 220.0
 offset_bottom = -20.0
 grow_horizontal = 2
@@ -96,15 +119,29 @@ grow_vertical = 0
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="RetryButton" type="Button" parent="Panel/ButtonContainer" unique_id=148919617]
-custom_minimum_size = Vector2(190, 50)
+[node name="RetryButton" type="TextureButton" parent="Panel/ButtonContainer" unique_id=148919617]
+texture_filter = 2
+custom_minimum_size = Vector2(190, 68)
 layout_mode = 2
-text = "Coba Lagi"
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_restart_normal")
+texture_pressed = SubResource("AtlasTexture_restart_hover")
+texture_hover = SubResource("AtlasTexture_restart_hover")
+texture_focused = SubResource("AtlasTexture_restart_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="MenuButton" type="Button" parent="Panel/ButtonContainer" unique_id=160861448]
-custom_minimum_size = Vector2(190, 50)
+[node name="MenuButton" type="TextureButton" parent="Panel/ButtonContainer" unique_id=160861448]
+texture_filter = 2
+custom_minimum_size = Vector2(190, 68)
 layout_mode = 2
-text = "Main Menu"
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_menu_normal")
+texture_pressed = SubResource("AtlasTexture_menu_hover")
+texture_hover = SubResource("AtlasTexture_menu_hover")
+texture_focused = SubResource("AtlasTexture_menu_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
 [connection signal="pressed" from="Panel/ButtonContainer/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="Panel/ButtonContainer/MenuButton" to="." method="_on_menu_button_pressed"]

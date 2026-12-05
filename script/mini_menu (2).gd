@@ -12,7 +12,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	var level_init := get_tree().get_first_node_in_group("level_init")
-	if level_init and level_init.get("is_stage_finished"):
+	if level_init and (level_init.get("is_stage_finished") or level_init.get("is_intro_active")):
 		return
 
 	mini_menu.visible = !mini_menu.visible

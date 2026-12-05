@@ -1,47 +1,34 @@
-[gd_scene format=3 uid="uid://bn112riygqtb0"]
+[gd_scene load_steps=11 format=3 uid="uid://bn112riygqtb0"]
 
 [ext_resource type="Script" uid="uid://7rlnttwurpim" path="res://script/switch_scene.gd" id="1_l6cm7"]
-[ext_resource type="Texture2D" uid="uid://b2n1bbe47udxl" path="res://assets/Button/PLAY.png" id="3_7li4i"]
-[ext_resource type="Texture2D" uid="uid://cgrsntbvmtd5w" path="res://assets/Button/EXIT.png" id="4_dr7jl"]
-[ext_resource type="Texture2D" uid="uid://d0oyy3xo2ubqe" path="res://asset_n/UI/title.png" id="5_6mo7p"]
+[ext_resource type="Shader" path="res://assets/shaders/spritesheet_anim.gdshader" id="2_anim_shader"]
+[ext_resource type="Texture2D" path="res://asset_n/UI/30fps-main_menu-spritesheet-1800x1200_compressed.png" id="3_bg_sheet"]
+[ext_resource type="Texture2D" path="res://asset_n/UI/title-drift-dredge.png" id="4_title"]
 [ext_resource type="FontFile" uid="uid://c5ubs1ekeri8o" path="res://assets/Font Text/04B_30__.TTF" id="5_dr7jl"]
+[ext_resource type="Texture2D" path="res://asset_n/UI/ui_128x32.png" id="6_ui_btns"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7n2i4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_anim_shader")
+shader_parameter/cols = 15
+shader_parameter/rows = 6
+shader_parameter/total_frames = 90
+shader_parameter/fps = 30.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f84ha"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_normal"]
+atlas = ExtResource("6_ui_btns")
+region = Rect2(0, 64, 128, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dr7jl"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-draw_center = false
-border_width_top = 2
-border_blend = true
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_hover"]
+atlas = ExtResource("6_ui_btns")
+region = Rect2(128, 64, 128, 32)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7li4i"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_exit_normal"]
+atlas = ExtResource("6_ui_btns")
+region = Rect2(0, 0, 128, 32)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j8u7e"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cmw6q"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p3q7g"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mo7p"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_top = 2
-border_blend = true
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dr7jl"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xp60p"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oue17"]
-
-[sub_resource type="Animation" id="Animation_dr7jl"]
-resource_name = "main_menu"
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_6mo7p"]
-_data = {
-&"main_menu": SubResource("Animation_dr7jl")
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_exit_hover"]
+atlas = ExtResource("6_ui_btns")
+region = Rect2(128, 0, 128, 32)
 
 [node name="MainMenu" type="Control" unique_id=1210355223]
 layout_mode = 3
@@ -53,45 +40,64 @@ grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1652721691]
+texture_filter = 2
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg_sheet")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Tittle" type="TextureRect" parent="." unique_id=249523618]
+texture_filter = 2
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-texture = SubResource("ViewportTexture_7n2i4")
+offset_left = 48.0
+offset_top = 24.0
+offset_right = 620.0
+offset_bottom = 450.0
+texture = ExtResource("4_title")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=15215004]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -554.0
-offset_right = 200.0
-offset_bottom = -404.0
+offset_left = 72.0
+offset_top = -470.0
+offset_right = 456.0
+offset_bottom = -220.0
 grow_vertical = 0
-scale = Vector2(4.12, 4.603)
-pivot_offset = Vector2(-23, 0)
+theme_override_constants/separation = 24
 
-[node name="Play" type="Button" parent="VBoxContainer" unique_id=2115390510]
+[node name="Play" type="TextureButton" parent="VBoxContainer" unique_id=2115390510]
+texture_filter = 2
+custom_minimum_size = Vector2(384, 96)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_f84ha")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_dr7jl")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_7li4i")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_j8u7e")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_cmw6q")
-icon = ExtResource("3_7li4i")
-flat = true
-metadata/_edit_use_anchors_ = true
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_play_normal")
+texture_pressed = SubResource("AtlasTexture_play_hover")
+texture_hover = SubResource("AtlasTexture_play_hover")
+texture_focused = SubResource("AtlasTexture_play_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="QUIT" type="Button" parent="VBoxContainer" unique_id=1883958976]
+[node name="QUIT" type="TextureButton" parent="VBoxContainer" unique_id=1883958976]
+texture_filter = 2
+custom_minimum_size = Vector2(384, 96)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_p3q7g")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_6mo7p")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_dr7jl")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_xp60p")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_oue17")
-icon = ExtResource("4_dr7jl")
-flat = true
-vertical_icon_alignment = 0
-metadata/_edit_use_anchors_ = true
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_exit_normal")
+texture_pressed = SubResource("AtlasTexture_exit_hover")
+texture_hover = SubResource("AtlasTexture_exit_hover")
+texture_focused = SubResource("AtlasTexture_exit_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="CreditsContainer" type="VBoxContainer" parent="." unique_id=422687096]
 layout_mode = 1
@@ -137,21 +143,6 @@ theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("5_dr7jl")
 theme_override_font_sizes/font_size = 20
 text = "Choisy Prima Khairani - Main Game Artist."
-
-[node name="Tittle" type="TextureRect" parent="." unique_id=249523618]
-layout_mode = 0
-offset_left = 48.0
-offset_top = 23.0
-offset_right = 824.0
-offset_bottom = 590.0
-scale = Vector2(0.715, 0.715)
-texture = ExtResource("5_6mo7p")
-
-[node name="SubViewport" type="SubViewport" parent="." unique_id=2002377655]
-disable_3d = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1449290582]
-libraries/ = SubResource("AnimationLibrary_6mo7p")
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/QUIT" to="." method="_on_quit_pressed"]

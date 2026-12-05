@@ -48,6 +48,7 @@ func show_game_over(reason: FailureReason) -> void:
 func _on_retry_button_pressed() -> void:
 	get_tree().paused = false
 	Global.reset_run_state()
+	Global.should_play_intro = false
 	get_tree().reload_current_scene()
 
 

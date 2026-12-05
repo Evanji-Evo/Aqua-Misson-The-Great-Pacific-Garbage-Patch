@@ -51,4 +51,5 @@ script = ExtResource("1_t42wx")
 
 [node name="WhirlPoolAnimation" type="AnimatedSprite2D" parent="." unique_id=1732485412]
 sprite_frames = SubResource("SpriteFrames_7n2i4")
+autoplay = "default"
 frame_progress = 0.85326254

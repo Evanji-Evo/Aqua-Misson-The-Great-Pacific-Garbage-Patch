@@ -9,7 +9,8 @@ var throttle: float = 0.0
 
 @export_group("Audio Source")
 @export var audio_stream: AudioStream
-@export_range(-80.0, 24.0) var volume_db: float = 0.0
+@export_range(-80.0, 24.0) var volume_db: float = -14.5
+@export_range(-30.0, 0.0) var idle_attenuation_db: float = -3.0
 
 @export_group("Physics")
 @export var idle_rpm: float = 800.0
@@ -55,7 +56,7 @@ func _ready():
 	# Initialize Pool
 	for i in range(pool_size):
 		var p = AudioStreamPlayer.new()
-		p.bus = "SFX" # Route to SFX bus
+		p.bus = "Master"
 		add_child(p)
 		player_pool.append(p)
 	
@@ -179,8 +180,9 @@ func _play_grain(duration: float, jitter_amount: float, attack_pct: float, relea
 	var release_time = duration * release_pct
 	var sustain_time = duration - attack_time - release_time
 	
-	# Attack
-	tween.tween_property(player, "volume_db", volume_db, attack_time).set_trans(Tween.TRANS_LINEAR)
+	# Attack (softer at idle, rises smoothly with throttle so main music stays clear)
+	var target_db = volume_db + lerpf(idle_attenuation_db, 0.0, rpm_ratio)
+	tween.tween_property(player, "volume_db", target_db, attack_time).set_trans(Tween.TRANS_LINEAR)
 	
 	# Sustain (Wait)
 	if sustain_time > 0:

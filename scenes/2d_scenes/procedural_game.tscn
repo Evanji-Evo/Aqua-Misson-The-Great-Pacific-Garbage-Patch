@@ -1,16 +1,20 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://script/procedural_game.gd" id="1_game"]
-[ext_resource type="PackedScene" uid="uid://dpgrt1i3ocbxv" path="res://assets/tileMap/tileMap_ocean.tscn" id="2_ocean"]
+[ext_resource type="PackedScene" uid="uid://c7vkc44ogtnjr" path="res://asset_n/tilemap/oceanTilemap.tscn" id="2_ocean"]
+[ext_resource type="PackedScene" uid="uid://bqbc55k860aaf" path="res://asset_n/tilemap/wasteTilemap.tscn" id="8_waste"]
 [ext_resource type="Script" path="res://script/procedural_generator.gd" id="3_gen"]
 [ext_resource type="PackedScene" uid="uid://cqqhadeage5s8" path="res://Objects/main_character.tscn" id="4_player"]
 [ext_resource type="Script" uid="uid://jd1jkx1q32l2" path="res://script/mini_menu (2).gd" id="5_minictrl"]
 [ext_resource type="PackedScene" uid="uid://ca6iawis3m3fa" path="res://scenes/UI_scenes/mini_menu.tscn" id="6_minimenu"]
+[ext_resource type="PackedScene" path="res://scenes/UI_scenes/intro_comic.tscn" id="7_intro"]
 
 [node name="ProceduralGame" type="Node2D"]
 script = ExtResource("1_game")
 
 [node name="TileMapOcean" parent="." instance=ExtResource("2_ocean")]
+
+[node name="WasteTilemap" parent="." instance=ExtResource("8_waste")]
 
 [node name="ProceduralGenerator" type="Node2D" parent="."]
 script = ExtResource("3_gen")
@@ -27,3 +31,5 @@ script = ExtResource("5_minictrl")
 
 [node name="Mini_menu" parent="Mini_menu" instance=ExtResource("6_minimenu")]
 visible = false
+
+[node name="IntroComic" parent="." instance=ExtResource("7_intro")]

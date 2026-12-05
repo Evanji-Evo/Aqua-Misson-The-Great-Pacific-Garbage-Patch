@@ -131,7 +131,7 @@ func _complete_burn() -> void:
 	HoldingItem.stage_trash_burned += 1
 	HoldingItem.total_trash_burned += 1
 
-	var refill: float = Global.FUEL_REFILL_PER_TRASH if fuel_refill_amount < 0.0 else fuel_refill_amount
+	var refill: float = Global.get_stage_fuel_refill(Global.current_stage) if fuel_refill_amount < 0.0 else fuel_refill_amount
 	if is_instance_valid(player) and player.has_method("refill_fuel"):
 		player.refill_fuel(refill)
 

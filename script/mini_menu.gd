@@ -16,6 +16,7 @@ func _on_resume_pressed() -> void:
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	Global.reset_run_state()
+	Global.should_play_intro = false
 	get_tree().reload_current_scene()
 
 

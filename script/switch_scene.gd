@@ -3,6 +3,7 @@ extends Node
 
 func _ready() -> void:
 	AudioManager.connect_buttons(self)
+	AudioManager.play_menu_music()
 
 
 func _on_play_pressed() -> void:

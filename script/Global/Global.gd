@@ -11,10 +11,11 @@ const SAVE_VERSION: int = 2
 
 # Procedural Run Configuration
 const MAX_STAGES: int = 10
-const INITIAL_RUN_TIME: float = 180.0
-const FUEL_REFILL_PER_TRASH: float = 10.0
-const BASE_STAGE_TRASH_REQ: int = 4
-const TRASH_REQ_STEP_PER_STAGE: int = 2
+const MAX_FUEL: float = 100.0
+const INITIAL_RUN_TIME: float = MAX_FUEL
+const FUEL_REFILL_PER_TRASH: float = 18.0
+const BASE_STAGE_TRASH_REQ: int = 5
+const TRASH_REQ_STEP_PER_STAGE: int = 3
 
 # Scene Paths
 const SCENE_PATH: Dictionary = {
@@ -32,6 +33,7 @@ var best_trash_burned: int = 0
 var current_stage: int = 1
 var stage_trash_goal: int = 0
 var total_trash_in_level: int = 0
+var should_play_intro: bool = true
 
 
 func _ready() -> void:
@@ -46,6 +48,7 @@ func _ready() -> void:
 
 func start_new_run() -> void:
 	reset_run_state()
+	should_play_intro = true
 	change_scene_to(SCENE_PATH.procedural_game)
 
 
@@ -59,6 +62,11 @@ func reset_run_state() -> void:
 func get_stage_trash_goal(stage_number: int) -> int:
 	var clamped_stage := maxi(stage_number, 1)
 	return BASE_STAGE_TRASH_REQ + (clamped_stage - 1) * TRASH_REQ_STEP_PER_STAGE
+
+
+func get_stage_fuel_refill(stage_number: int) -> float:
+	var clamped_stage := maxi(stage_number, 1)
+	return maxf(12.0, 20.0 - float(clamped_stage - 1) * 0.8)
 
 
 func set_sonar_enabled(enabled: bool) -> void:
@@ -82,7 +90,10 @@ func change_scene_to(scene_path: String) -> void:
 			break
 
 	if key == "procedural_game":
-		AudioManager.play_level_music()
+		if should_play_intro and current_stage == 1:
+			AudioManager.play_intro_music()
+		else:
+			AudioManager.play_level_music()
 	else:
 		AudioManager.play_menu_music()
 

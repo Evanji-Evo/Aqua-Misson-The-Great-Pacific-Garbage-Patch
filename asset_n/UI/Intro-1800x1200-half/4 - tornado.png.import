@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0oyy3xo2ubqe"
-path="res://.godot/imported/title.png-a3c2633ff4d919e529ea4bcaa70a53f7.ctex"
+uid="uid://cejujmkd1i42t"
+path="res://.godot/imported/4 - tornado.png-a7d87f245f292426f3d8286cda702448.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset_n/UI/title.png"
-dest_files=["res://.godot/imported/title.png-a3c2633ff4d919e529ea4bcaa70a53f7.ctex"]
+source_file="res://asset_n/UI/Intro-1800x1200-half/4 - tornado.png"
+dest_files=["res://.godot/imported/4 - tornado.png-a7d87f245f292426f3d8286cda702448.ctex"]
 
 [params]
 

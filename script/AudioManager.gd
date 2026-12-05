@@ -5,8 +5,9 @@ var sfx_player: AudioStreamPlayer
 var crane_player: AudioStreamPlayer
 var sonar_player: AudioStreamPlayer
 
-var menu_music = preload("res://assets/Sound/menu_music.mp3")
-var level_music = preload("res://assets/Sound/level_music.mp3")
+var menu_music = preload("res://asset_n/song/Main Menu.mp3")
+var intro_music = preload("res://asset_n/song/Intro Song.mp3")
+var level_music = preload("res://asset_n/song/Game Song.mp3")
 var click_sound = preload("res://assets/Sound/button_click.mp3")
 var pluck_sound = preload("res://assets/Sound/Pluck.mp3")
 var crane_sound = preload("res://assets/Sound/crane_sound.mp3")
@@ -36,8 +37,6 @@ func _ready():
 	crane_player.stream = crane_sound
 	crane_player.finished.connect(func(): crane_player.play()) # Loop crane sound
 	add_child(crane_player)
-	
-	play_menu_music()
 
 func _on_music_finished():
 	if current_music_stream:
@@ -45,17 +44,28 @@ func _on_music_finished():
 
 func play_menu_music():
 	if current_music_stream == menu_music and music_player.playing:
+		music_player.volume_db = -10.0
 		return
-	_play_music(menu_music)
+	_play_music(menu_music, -10.0)
+
+func play_intro_music():
+	if current_music_stream == intro_music and music_player.playing:
+		music_player.volume_db = -2.0
+		return
+	_play_music(intro_music, -2.0)
 
 func play_level_music():
 	if current_music_stream == level_music and music_player.playing:
+		music_player.volume_db = 0.0
 		return
-	_play_music(level_music)
+	_play_music(level_music, 0.0)
 
-func _play_music(stream):
+func _play_music(stream, target_volume_db: float = 0.0):
+	if music_player.playing:
+		music_player.stop()
 	current_music_stream = stream
 	music_player.stream = stream
+	music_player.volume_db = target_volume_db
 	music_player.play()
 
 func play_click():
@@ -85,7 +95,7 @@ func stop_crane():
 func connect_buttons(root_node: Node):
 	# Helper to connect all buttons in a scene to the click sound
 	for node in root_node.get_children():
-		if node is Button:
+		if node is BaseButton:
 			if not node.pressed.is_connected(play_click):
 				node.pressed.connect(play_click)
 		connect_buttons(node) # Recursive
